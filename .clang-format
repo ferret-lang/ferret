@@ -1,0 +1,7 @@
+
+ColumnLimit: 0
+BreakBeforeBraces: Attach
+BinPackArguments: false
+BinPackParameters: false
+AlignAfterOpenBracket: AlwaysBreak
+Cpp11BracedListStyle: false

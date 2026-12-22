@@ -3,3 +3,6 @@ build/
 
 # Editor configuration
 .vscode/
+
+# Resources
+resources/
