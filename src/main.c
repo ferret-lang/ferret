@@ -3,7 +3,7 @@
 #include "utils/arena.h"
 #include "utils/fs.h"
 
-#define MB(x) ((x) * 1024)
+#define MB(x) ((x) * 1024 * 1024)
 
 int main(int argc, char **argv) {
   if (argc != 2) {

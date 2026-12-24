@@ -12,7 +12,7 @@ typedef struct arena_t {
 
 /**
  * Initialize an arena with the given capacity.
- * On failure the arena is left empty and safe to destory.
+ * On failure the arena is left empty and safe to destroy.
  */
 bool init_arena(arena_t *arena, size_t capacity);
 

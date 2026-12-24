@@ -1,5 +1,6 @@
 #include "utils/fs.h"
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 
 bool load_source(arena_t *arena, const char *path, source_file_t *source) {
@@ -12,28 +13,40 @@ bool load_source(arena_t *arena, const char *path, source_file_t *source) {
   if (!file)
     return false;
 
-  if (fseek(file, 0, SEEK_END) != 0) {
-    fclose(file);
-    return false;
-  }
+  bool ok = false;
+  char *data = NULL;
+
+  if (fseek(file, 0, SEEK_END) != 0)
+    goto cleanup;
+
   long size = ftell(file);
-  rewind(file);
+  if (size < 0)
+    goto cleanup;
 
-  char *data = arena_alloc(arena, (size_t)size + 1);
-  if (!data) {
-    fclose(file);
-    return false;
-  }
+  if (fseek(file, 0, SEEK_SET) != 0)
+    goto cleanup;
 
-  size_t bytes_read = fread(data, 1, (size_t)size, file);
-  bool ok = (bytes_read == (size_t)size && !ferror(file));
+  data = arena_alloc(arena, (size_t)size + 1);
+  if (!data)
+    goto cleanup;
+
+  size_t file_size = (size_t)size;
+  if (fread(data, 1, file_size, file) != file_size || ferror(file))
+    goto cleanup;
+
+  data[file_size] = '\0';
+
+  source->data = data;
+  source->size = file_size;
+  ok = true;
+
+cleanup:
   if (fclose(file) != 0)
     ok = false;
-  if (!ok)
-    return false;
 
-  data[size] = '\0';
-  source->data = data;
-  source->size = (size_t)size;
-  return true;
+  // Unset the source if loading failed to avoid dangling pointers.
+  if (!ok)
+    *source = (source_file_t){ 0 };
+
+  return ok;
 }

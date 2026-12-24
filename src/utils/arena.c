@@ -2,6 +2,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 
 bool init_arena(arena_t *arena, size_t capacity) {
@@ -28,7 +29,9 @@ void *arena_alloc_aligned(arena_t *arena, size_t alloc_size, size_t alignment) {
   if (alignment == 0 || (alignment & (alignment - 1)) != 0)
     return NULL;
 
-  size_t padding = alignment - ((size_t)(arena->buffer + arena->offset) % alignment);
+  uintptr_t current = (uintptr_t)(arena->buffer + arena->offset);
+  uintptr_t aligned = (current + alignment - 1) & ~(alignment - 1);
+  size_t padding = (size_t)(aligned - current);
   if (padding == alignment)
     padding = 0;
   if (padding > arena_remaining(arena))
