@@ -11,6 +11,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 add_executable(flc
   src/main.c
+  src/utils/arena.c
+  src/utils/fs.c
 )
 
 target_include_directories(flc PRIVATE

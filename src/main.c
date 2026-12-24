@@ -1,5 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "utils/arena.h"
+#include "utils/fs.h"
+
+#define MB(x) ((x) * 1024)
 
 int main(int argc, char **argv) {
   if (argc != 2) {
@@ -8,32 +12,25 @@ int main(int argc, char **argv) {
     return EXIT_FAILURE;
   }
 
-  FILE *file = fopen(argv[1], "rb");
-  if (file == NULL) {
-    fprintf(stderr, "Error: could not open '%s'\n", argv[1]);
-    perror("Error");
+  arena_t arena;
+  if (!init_arena(&arena, MB(1))) {
+    fprintf(stderr, "Error: failed to initialize arena\n");
     return EXIT_FAILURE;
   }
 
-  int c;
-  while ((c = fgetc(file)) != EOF) {
-    if (putchar(c) == EOF) {
-      fprintf(stderr, "Error: failed to write to stdout\n");
-      fclose(file);
-      return EXIT_FAILURE;
-    }
-  }
-  if (ferror(file)) {
-    fprintf(stderr, "Error: failed to read '%s'\n", argv[1]);
-    perror("Error");
-    fclose(file);
+  source_file_t source;
+  if (!load_source(&arena, argv[1], &source)) {
+    fprintf(stderr, "Error: failed to load source file '%s'\n", argv[1]);
+    destroy_arena(&arena);
     return EXIT_FAILURE;
   }
 
-  if (fclose(file) == EOF) {
-    fprintf(stderr, "Error: failed to close file\n");
-    perror("Error");
+  if (fwrite(source.data, 1, source.size, stdout) != source.size) {
+    fprintf(stderr, "Error: failed to write source file to stdout\n");
+    destroy_arena(&arena);
     return EXIT_FAILURE;
   }
+
+  destroy_arena(&arena);
   return EXIT_SUCCESS;
 }
