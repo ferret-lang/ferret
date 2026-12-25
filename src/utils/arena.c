@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-bool init_arena(arena_t *arena, size_t capacity) {
+bool arena_init(arena_t *arena, size_t capacity) {
   if (!arena)
     return false;
 

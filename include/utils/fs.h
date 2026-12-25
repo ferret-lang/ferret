@@ -9,10 +9,7 @@ typedef struct source_file_t {
   size_t size;
 } source_file_t;
 
-/**
- * Loads the contents of the file into
- * the memory allocated by the arena.
- */
-bool load_source(arena_t *arena, const char *path, source_file_t *source);
+// Loads the contents of the file into the memory allocated by the arena.
+bool fs_load_source(arena_t *arena, const char *path, source_file_t *source);
 
 #endif

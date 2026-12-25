@@ -13,6 +13,8 @@ add_executable(flc
   src/main.c
   src/utils/arena.c
   src/utils/fs.c
+  src/utils/string.c
+  src/lexer.c
 )
 
 target_include_directories(flc PRIVATE

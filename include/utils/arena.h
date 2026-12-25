@@ -10,39 +10,21 @@ typedef struct arena_t {
   size_t capacity;
 } arena_t;
 
-/**
- * Initialize an arena with the given capacity.
- * On failure the arena is left empty and safe to destroy.
- */
-bool init_arena(arena_t *arena, size_t capacity);
+// Initialize an arena with the given capacity.
+bool arena_init(arena_t *arena, size_t capacity);
+// Destroy the arena and free its resources.
+void destroy_arena(arena_t *arena);
 
-/**
- * Allocate memory from the arena with the specified alignment.
- * Returns a pointer to the allocated memory,
- * or NULL if the allocation fails.
- */
-void *arena_alloc_aligned(arena_t *arena, size_t size, size_t alignment);
-
-/**
- * Allocate memory from the arena with default alignment.
- */
-void *arena_alloc(arena_t *arena, size_t size);
-
-/**
- * Return the remaining capacity of the arena.
- */
-size_t arena_remaining(const arena_t *arena);
-
-/**
- * Reset the arena, making all the previously allocated
- * memory available for reuse. This does not free the memory,
- * but simply resets the offset to the beginning of the buffer.
- */
+// Reset the arena to its initial state,
+// making all previously allocated memory available for reuse.
 void arena_reset(arena_t *arena);
 
-/**
- * Destroy the arena and free its resources.
- */
-void destroy_arena(arena_t *arena);
+// Return the remaining capacity of the arena.
+size_t arena_remaining(const arena_t *arena);
+
+// Allocate memory from the arena with the specified alignment.
+void *arena_alloc_aligned(arena_t *arena, size_t size, size_t alignment);
+// Allocate memory from the arena with _Alignof(max_align_t).
+void *arena_alloc(arena_t *arena, size_t size);
 
 #endif

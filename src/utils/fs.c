@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-bool load_source(arena_t *arena, const char *path, source_file_t *source) {
+bool fs_load_source(arena_t *arena, const char *path, source_file_t *source) {
   if (!arena || !arena->buffer || !path || !source)
     return false;
 
