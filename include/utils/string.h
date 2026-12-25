@@ -3,6 +3,9 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
+
+#define STRING_VIEW_NPOS SIZE_MAX
 
 typedef struct string_view_t {
   const char *data;
@@ -44,7 +47,7 @@ size_t string_view_find_char(string_view_t string_view, char character);
 
 // Returns a substring of the string view starting at the specified position,
 // and with the specified count of characters with bounds checking.
-string_view_t string_view_substr(string_view_t string_view, size_t position, size_t count);
+string_view_t string_view_subview(string_view_t string_view, size_t position, size_t count);
 
 // Trim whitespace characters from the beginning and end of the string view.
 string_view_t string_view_trim(string_view_t string_view);

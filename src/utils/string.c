@@ -5,6 +5,9 @@
 #include <string.h>
 
 string_view_t string_view_from_cstr(const char *cstr) {
+  if (cstr == NULL)
+    return string_view_from_empty();
+
   return (string_view_t){
     .data = cstr,
     .size = strlen(cstr)
@@ -12,6 +15,9 @@ string_view_t string_view_from_cstr(const char *cstr) {
 }
 
 string_view_t string_view_from_parts(const char *data, size_t size) {
+  if (data == NULL || size == 0)
+    return string_view_from_empty();
+
   return (string_view_t){
     .data = data,
     .size = size
@@ -67,30 +73,29 @@ bool string_view_equals(string_view_t lhs, string_view_t rhs) {
 bool string_view_starts_with(string_view_t string_view, string_view_t prefix) {
   if (prefix.size > string_view.size)
     return false;
-  string_view_t paritial_view = string_view_substr(string_view, 0, prefix.size);
-  return string_view_equals(paritial_view, prefix);
+  string_view_t partial_view = string_view_subview(string_view, 0, prefix.size);
+  return string_view_equals(partial_view, prefix);
 }
 
 bool string_view_ends_with(string_view_t string_view, string_view_t suffix) {
   if (suffix.size > string_view.size)
     return false;
-  string_view_t partial_view = string_view_substr(string_view, string_view.size - suffix.size, suffix.size);
+  string_view_t partial_view = string_view_subview(string_view, string_view.size - suffix.size, suffix.size);
   return string_view_equals(partial_view, suffix);
 }
 
 size_t string_view_find(string_view_t string_view, string_view_t needle) {
   if (needle.size > string_view.size)
-    return SIZE_MAX;
+    return STRING_VIEW_NPOS;
   if (needle.size == 0)
     return 0;
 
   size_t last_index = string_view.size - needle.size;
   for (size_t i = 0; i <= last_index; i++) {
-    string_view_t candidate = string_view_substr(string_view, i, needle.size);
-    if (string_view_equals(candidate, needle))
+    if (memcmp(string_view.data + i, needle.data, needle.size) == 0)
       return i;
   }
-  return SIZE_MAX;
+  return STRING_VIEW_NPOS;
 }
 
 size_t string_view_find_char(string_view_t string_view, char character) {
@@ -98,11 +103,13 @@ size_t string_view_find_char(string_view_t string_view, char character) {
     if (string_view.data[i] == character)
       return i;
   }
-  return SIZE_MAX;
+  return STRING_VIEW_NPOS;
 }
 
-string_view_t string_view_substr(string_view_t string_view, size_t position, size_t count) {
-  if (position + count > string_view.size)
+string_view_t string_view_subview(string_view_t string_view, size_t position, size_t count) {
+  if (position > string_view.size)
+    return string_view_from_empty();
+  if (count > string_view.size - position)
     return string_view_from_empty();
   return string_view_from_parts(string_view.data + position, count);
 }
@@ -113,12 +120,12 @@ string_view_t string_view_trim(string_view_t string_view) {
     start++;
   }
 
-  size_t end = string_view.size - 1;
-  while (end > start && isspace((unsigned char)string_view.data[end])) {
+  size_t end = string_view.size;
+  while (end > start && isspace((unsigned char)string_view.data[end - 1])) {
     end--;
   }
 
-  return string_view_substr(string_view, start, end - start);
+  return string_view_subview(string_view, start, end - start);
 }
 
 string_view_t string_view_trim_start(string_view_t string_view) {
@@ -126,21 +133,23 @@ string_view_t string_view_trim_start(string_view_t string_view) {
   while (start < string_view.size && isspace((unsigned char)string_view.data[start])) {
     start++;
   }
-  return string_view_substr(string_view, start, string_view.size - start);
+  return string_view_subview(string_view, start, string_view.size - start);
 }
 
 string_view_t string_view_trim_end(string_view_t string_view) {
-  size_t end = string_view.size - 1;
-  while (end > 0 && isspace((unsigned char)string_view.data[end])) {
+  size_t end = string_view.size;
+  while (end > 0 && isspace((unsigned char)string_view.data[end - 1])) {
     end--;
   }
-  return string_view_substr(string_view, 0, end);
+  return string_view_subview(string_view, 0, end);
 }
 
 bool string_view_to_cstr(string_view_t string_view, char *buffer, size_t capacity) {
-  if (capacity <= string_view.size)
+  if (buffer == NULL || capacity <= string_view.size)
     return false;
-  memcpy(buffer, string_view.data, string_view.size);
+
+  if (string_view.size > 0)
+    memcpy(buffer, string_view.data, string_view.size);
   buffer[string_view.size] = '\0';
   return true;
 }
