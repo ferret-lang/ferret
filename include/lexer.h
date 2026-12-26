@@ -8,7 +8,7 @@
 typedef enum token_type_t {
   TOKEN_EOF = 0,
   TOKEN_IDENTIFIER,
-  TOKEN_INTEGER,
+  TOKEN_NUMBER,
   TOKEN_CHARACTER,
   TOKEN_STRING,
 
@@ -27,7 +27,6 @@ typedef enum token_type_t {
   TOKEN_COLONCOLON, /* :: */
   TOKEN_COLONEQ,    /* := */
   TOKEN_COLON,      /* :  */
-  TOKEN_SEMICOLON,  /* ;  */
   TOKEN_COMMA,      /* ,  */
   TOKEN_LPAREN,     /* (  */
   TOKEN_RPAREN,     /* )  */
@@ -39,25 +38,25 @@ typedef enum token_type_t {
   TOKEN_DOT,        /* .  */
   TOKEN_DOTSTAR,    /* .* */
 
-  TOK_PLUS,    /* +  */
-  TOK_MINUS,   /* -  */
-  TOK_STAR,    /* *  */
-  TOK_SLASH,   /* /  */
-  TOK_PERCENT, /* %  */
-  TOK_ASSIGN,  /* =  */
-  TOK_PLUSEQ,  /* += */
-  TOK_MINUSEQ, /* -= */
-  TOK_EQ,      /* == */
-  TOK_NEQ,     /* != */
-  TOK_LT,      /* <  */
-  TOK_LE,      /* <= */
-  TOK_GT,      /* >  */
-  TOK_GE,      /* >= */
-  TOK_BANG,    /* !  */
-  TOK_AMP,     /* &  */
-  TOK_ANDAND,  /* && */
-  TOK_PIPE,    /* |  */
-  TOK_OROR     /* || */
+  TOKEN_PLUS,    /* +  */
+  TOKEN_MINUS,   /* -  */
+  TOKEN_STAR,    /* *  */
+  TOKEN_SLASH,   /* /  */
+  TOKEN_PERCENT, /* %  */
+  TOKEN_ASSIGN,  /* =  */
+  TOKEN_PLUSEQ,  /* += */
+  TOKEN_MINUSEQ, /* -= */
+  TOKEN_EQ,      /* == */
+  TOKEN_NEQ,     /* != */
+  TOKEN_LT,      /* <  */
+  TOKEN_LE,      /* <= */
+  TOKEN_GT,      /* >  */
+  TOKEN_GE,      /* >= */
+  TOKEN_BANG,    /* !  */
+  TOKEN_AMP,     /* &  */
+  TOKEN_ANDAND,  /* && */
+  TOKEN_PIPE,    /* |  */
+  TOKEN_OROR     /* || */
 } token_type_t;
 
 typedef struct token_t {

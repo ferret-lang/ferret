@@ -32,6 +32,11 @@ int main(int argc, char **argv) {
     return EXIT_FAILURE;
   }
 
+  for (int i = 0; i < token_array.size; i++) {
+    token_t token = token_array.tokens[i];
+    printf("Token %d: type=%d, value='%.*s'\n", i, token.type, (int)token.lexeme.size, token.lexeme.data);
+  }
+
   destroy_arena(&arena);
   return EXIT_SUCCESS;
 }
