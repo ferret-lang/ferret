@@ -27,12 +27,9 @@ int main(int argc, char **argv) {
     return EXIT_FAILURE;
   }
 
-  lexer_t lexer;
-  lexer_init(&lexer, string_view_from_cstr(source.data));
-
-  token_t token;
-  while ((token = lexer_next_token(&lexer)).type != TOKEN_EOF) {
-    string_view_print(token.lexeme);
+  token_array_t token_array;
+  if (!lex_source(string_view_from_cstr(source.data), &arena, &token_array)) {
+    return EXIT_FAILURE;
   }
 
   destroy_arena(&arena);
